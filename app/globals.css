@@ -1,0 +1,223 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+  --card: #1a1a1a;
+  --card-foreground: #ffffff;
+  --popover: #1a1a1a;
+  --popover-foreground: #ffffff;
+  --primary: #ff6b35;
+  --primary-foreground: #ffffff;
+  --secondary: #ffd60a;
+  --secondary-foreground: #0a0a0a;
+  --muted: #404040;
+  --muted-foreground: #a0a0a0;
+  --accent: #ff4500;
+  --accent-foreground: #ffffff;
+  --destructive: #ff4500;
+  --destructive-foreground: #ffffff;
+  --border: #2a2a2a;
+  --input: #2a2a2a;
+  --ring: #ff6b35;
+  --chart-1: #ff6b35;
+  --chart-2: #ffd60a;
+  --chart-3: #ff4500;
+  --chart-4: #ff8c42;
+  --chart-5: #ffb703;
+  --radius: 0.625rem;
+  --sidebar: #1a1a1a;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #ff6b35;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ffd60a;
+  --sidebar-accent-foreground: #0a0a0a;
+  --sidebar-border: #2a2a2a;
+  --sidebar-ring: #ff6b35;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+  --card: #1a1a1a;
+  --card-foreground: #ffffff;
+  --popover: #1a1a1a;
+  --popover-foreground: #ffffff;
+  --primary: #ff6b35;
+  --primary-foreground: #ffffff;
+  --secondary: #ffd60a;
+  --secondary-foreground: #0a0a0a;
+  --muted: #404040;
+  --muted-foreground: #a0a0a0;
+  --accent: #ff4500;
+  --accent-foreground: #ffffff;
+  --destructive: #ff4500;
+  --destructive-foreground: #ffffff;
+  --border: #2a2a2a;
+  --input: #2a2a2a;
+  --ring: #ff6b35;
+  --chart-1: #ff6b35;
+  --chart-2: #ffd60a;
+  --chart-3: #ff4500;
+  --chart-4: #ff8c42;
+  --chart-5: #ffb703;
+  --sidebar: #1a1a1a;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #ff6b35;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ffd60a;
+  --sidebar-accent-foreground: #0a0a0a;
+  --sidebar-border: #2a2a2a;
+  --sidebar-ring: #ff6b35;
+}
+
+@theme inline {
+  --font-sans: "Fredoka", "Fredoka Fallback";
+  --font-mono: "Fredoka", "Fredoka Fallback";
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Comic-style heading font */
+/* @import url("https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap"); */
+
+.comic-heading {
+  font-family: "Fredoka One", cursive;
+  font-size: 4rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-shadow: 3px 3px 0px rgba(255, 107, 53, 0.5), 6px 6px 0px rgba(255, 69, 0, 0.3);
+  transform: skewY(-2deg);
+}
+
+.wavy-divider {
+  position: relative;
+  height: 40px;
+  background: linear-gradient(to bottom, #ffd60a 0%, #ffd60a 50%, transparent 50%);
+  clip-path: polygon(
+    0% 50%,
+    2% 40%,
+    4% 50%,
+    6% 40%,
+    8% 50%,
+    10% 40%,
+    12% 50%,
+    14% 40%,
+    16% 50%,
+    18% 40%,
+    20% 50%,
+    22% 40%,
+    24% 50%,
+    26% 40%,
+    28% 50%,
+    30% 40%,
+    32% 50%,
+    34% 40%,
+    36% 50%,
+    38% 40%,
+    40% 50%,
+    42% 40%,
+    44% 50%,
+    46% 40%,
+    48% 50%,
+    50% 40%,
+    52% 50%,
+    54% 40%,
+    56% 50%,
+    58% 40%,
+    60% 50%,
+    62% 40%,
+    64% 50%,
+    66% 40%,
+    68% 50%,
+    70% 40%,
+    72% 50%,
+    74% 40%,
+    76% 50%,
+    78% 40%,
+    80% 50%,
+    82% 40%,
+    84% 50%,
+    86% 40%,
+    88% 50%,
+    90% 40%,
+    92% 50%,
+    94% 40%,
+    96% 50%,
+    98% 40%,
+    100% 50%
+  );
+}
+
+.glow-text {
+  text-shadow: 0 0 10px rgba(255, 107, 53, 0.8), 0 0 20px rgba(255, 69, 0, 0.6);
+}
+
+.button-comic {
+  background: linear-gradient(135deg, #ffd60a 0%, #ffb703 100%);
+  color: #0a0a0a;
+  font-weight: 900;
+  border: 3px solid #ff6b35;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 4px 4px 0px rgba(255, 107, 53, 0.5);
+}
+
+.button-comic:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px rgba(255, 107, 53, 0.7);
+}
+
+.button-comic:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px rgba(255, 107, 53, 0.5);
+}
